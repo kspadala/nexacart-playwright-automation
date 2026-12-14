@@ -41,7 +41,7 @@ python run_tests.py smoke --url_name https://your-host    # against a deployed s
 ```
 The terminal shows a per-suite collection count. Reports: `reports/report.html` (built in), `reports/junit.xml`, failure screenshots/traces in `reports/`
 (open a trace with `playwright show-trace reports/traces/<test>.zip`).
-Tests are independent: each creates its own user via the API. Run serially (shared catalogue stock). GitHub Actions runs smoke on pull requests, API/UI suites (Chromium, Firefox, WebKit), and scheduled full regression; Python dependencies are version-constrained.
+Tests are independent: each creates its own user via the API. Run serially (shared catalogue stock). GitHub Actions runs smoke on pull requests and daily at 08:00 UTC, regression every other day at 08:00 UTC, and the full suite every Tuesday and Friday at 08:00 UTC. API/UI suites (Chromium, Firefox, WebKit) also run on pull requests; Python dependencies are version-constrained.
 
 ## Deploy (Render, free tier)
 1. Push this folder to a GitHub repo.
