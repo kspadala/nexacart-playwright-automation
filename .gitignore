@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+app/nexacart.db
+reports/
+.env
+.env.*
+!.env.example
+.venv/
+
+# IDE
+.idea/
+
+# macOS
+.DS_Store
+
+# Python coverage
+.coverage
+htmlcov/

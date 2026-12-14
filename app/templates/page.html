@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · NexaCart</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="{{ page }}"{% if product_id %} data-product-id="{{ product_id }}"{% endif %}{% if order_id %} data-order-id="{{ order_id }}"{% endif %}>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="NexaCart home">Nexa<span>Cart</span></a>
+  <nav aria-label="Main">
+    <a href="/">Shop</a>
+    <a href="/cart" id="nav-cart">Cart <span id="cart-count" class="badge" data-testid="cart-count">0</span></a>
+    <a href="/orders" id="nav-orders" hidden>Orders</a>
+    <a href="/admin" id="nav-admin" hidden>Admin</a>
+    <span id="nav-user" class="nav-user" data-testid="nav-user"></span>
+    <a href="/login" id="nav-login">Log in</a>
+    <button type="button" id="nav-logout" class="btn small secondary" hidden>Log out</button>
+  </nav>
+</header>
+
+<main>
+{% if page == "login" %}
+  <section class="panel narrow">
+    <h1>Log in</h1>
+    <form id="login-form" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+      <div id="form-error" class="error" role="alert" hidden></div>
+      <button type="submit" class="btn">Log in</button>
+    </form>
+    <p class="muted">New to NexaCart? <a href="/register">Create an account</a></p>
+  </section>
+
+{% elif page == "register" %}
+  <section class="panel narrow">
+    <h1>Create account</h1>
+    <form id="register-form" novalidate>
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" autocomplete="name">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password">
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password">
+      <div id="form-error" class="error" role="alert" hidden></div>
+      <button type="submit" class="btn">Create account</button>
+    </form>
+    <p class="muted">Already registered? <a href="/login">Log in</a></p>
+  </section>
+
+{% elif page == "shop" %}
+  <h1>Shop</h1>
+  <form id="filter-form" class="filters" role="search">
+    <label for="search" class="sr-only">Search products</label>
+    <input id="search" type="search" placeholder="Search products">
+    <label for="category" class="sr-only">Category</label>
+    <select id="category"><option value="">All categories</option></select>
+    <button type="submit" class="btn">Search</button>
+  </form>
+  <p id="result-count" class="muted" data-testid="result-count"></p>
+  <div id="product-grid" class="grid" aria-live="polite"></div>
+
+{% elif page == "product" %}
+  <div id="product-detail" class="panel">Loading…</div>
+
+{% elif page == "cart" %}
+  <h1>Your cart</h1>
+  <div id="cart-content">Loading…</div>
+
+{% elif page == "checkout" %}
+  <h1>Checkout</h1>
+  <div id="checkout-empty" hidden><p class="empty">Your cart is empty.</p><a class="btn" href="/">Continue shopping</a></div>
+  <div id="checkout-content" class="two-col" hidden>
+    <form id="checkout-form" class="panel" novalidate>
+      <h2>Shipping details</h2>
+      <label for="fullName">Full name</label>
+      <input id="fullName" name="fullName" type="text" autocomplete="name">
+      <label for="address">Address</label>
+      <input id="address" name="address" type="text" autocomplete="street-address">
+      <label for="city">City</label>
+      <input id="city" name="city" type="text">
+      <label for="postcode">Postcode</label>
+      <input id="postcode" name="postcode" type="text">
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="">Select a country</option>
+        <option>United Kingdom</option><option>United States</option><option>India</option><option>Germany</option>
+      </select>
+      <label for="paymentMethod">Payment method</label>
+      <select id="paymentMethod" name="paymentMethod">
+        <option value="">Select a payment method</option>
+        <option value="card">Credit / debit card</option>
+        <option value="paypal">PayPal</option>
+        <option value="cod">Cash on delivery</option>
+      </select>
+      {% if payment_simulation_enabled %}
+      <label for="paymentOutcome">Simulated payment outcome</label>
+      <select id="paymentOutcome" name="paymentOutcome">
+        <option value="success">Successful payment</option>
+        <option value="failed">Failed payment</option>
+        <option value="declined">Declined payment</option>
+      </select>
+      {% endif %}
+      <div id="form-error" class="error" role="alert" hidden></div>
+      <button type="submit" class="btn" id="place-order">Place order</button>
+    </form>
+    <aside class="panel">
+      <h2>Order summary</h2>
+      <ul id="summary-items" class="plain"></ul>
+      <div class="coupon">
+        <label for="coupon">Coupon code</label>
+        <div class="row"><input id="coupon" type="text" placeholder="e.g. SAVE10">
+        <button type="button" id="apply-coupon" class="btn secondary">Apply coupon</button></div>
+        <p id="coupon-message" class="muted" data-testid="coupon-message"></p>
+      </div>
+      <dl class="totals" id="summary-totals"></dl>
+    </aside>
+  </div>
+
+{% elif page == "orders" %}
+  <h1>My orders</h1>
+  <div id="orders-content">Loading…</div>
+
+{% elif page == "order" %}
+  <div id="order-content">Loading…</div>
+
+{% elif page == "admin" %}
+  <h1>Order management</h1>
+  <div id="admin-content">Loading…</div>
+
+{% else %}
+  <section class="panel narrow"><h1>Page not found</h1><p><a href="/">Back to the shop</a></p></section>
+{% endif %}
+</main>
+
+<div id="toast" role="status" aria-live="polite" data-testid="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

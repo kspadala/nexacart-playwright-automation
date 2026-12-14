@@ -1,0 +1,9 @@
+-r requirements.txt
+playwright>=1.45,<2.0
+pytest>=8.0,<10.0
+openpyxl>=3.1,<4.0          # writes Pass/Fail into the Excel test-case sheet
+pytest-bdd>=7.0,<10.0       # needed for the BDD scenarios
+pytest-playwright>=0.5,<1.0 # optional (the framework ships its own fixtures)
+pytest-html>=4.1,<5.0       # optional extra report
+allure-pytest>=2.13,<3.0    # optional: Allure report (also needs the Allure CLI, see README)
+ruff>=0.8,<1.0
