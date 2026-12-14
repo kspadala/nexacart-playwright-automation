@@ -272,7 +272,7 @@ def pytest_sessionfinish(session, exitstatus):
 
 
 def pytest_collection_finish(session):
-    suites = ("smoke", "regression", "api", "ui", "e2e", "integration",
+    suites = ("unit", "smoke", "regression", "api", "ui", "e2e", "integration",
               "negative", "network", "bdd", "security")
     collected = [*session.config._nx_deselected_items, *session.items]
     session.config._nx_suite_counts = {
